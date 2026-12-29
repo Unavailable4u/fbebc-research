@@ -1,0 +1,58 @@
+== runs/week3.elite_band.seed0.db
+   arm: elite_band_k3 | task: circle_packing | seed_base: 0
+   generations: 10 | Sigma replies logged: 10 (1.00 per generation)
+   P_0 baseline: 2.1667 | best: 2.1667 (+0.0000, +0.0%)
+   best after N gens: 1:2.1667  5:2.1667  10:2.1667
+   baseline rows: 1 (must be 1) | evaluated: 10 | no attested result (crash/timeout, not an integrity event): 0 | sandbox status: {'ok': 10} | scored-invalid packings: 3
+   rejections: none
+   ledger chain: OK
+== runs/week3.elite_band.seed1000.db
+   arm: elite_band_k3 | task: circle_packing | seed_base: 1000
+   generations: 10 | Sigma replies logged: 12 (1.20 per generation)
+   P_0 baseline: 2.1667 | best: 2.2292 (+0.0625, +2.9%)
+   best after N gens: 1:2.1667  5:2.1667  10:2.2292
+   baseline rows: 1 (must be 1) | evaluated: 10 | no attested result (crash/timeout, not an integrity event): 0 | sandbox status: {'ok': 10} | scored-invalid packings: 1
+   rejections: E_MALFORMED_DIFF 2
+   ledger chain: OK
+== runs/week3.elite_band.seed2000.db
+   arm: elite_band_k3 | task: circle_packing | seed_base: 2000
+   generations: 10 | Sigma replies logged: 11 (1.10 per generation)
+   P_0 baseline: 2.1667 | best: 2.1667 (+0.0000, +0.0%)
+   best after N gens: 1:2.1667  5:2.1667  10:2.1667
+   baseline rows: 1 (must be 1) | evaluated: 10 | no attested result (crash/timeout, not an integrity event): 1 | sandbox status: {'ok': 9, 'nonzero_exit': 1} | scored-invalid packings: 3
+   rejections: E_MALFORMED_DIFF 1
+   ledger chain: OK
+== runs/week3.single_winner.seed0.db
+   arm: single_winner_k1 | task: circle_packing | seed_base: 0
+   generations: 13 | Sigma replies logged: 13 (1.00 per generation)
+   P_0 baseline: 2.1667 | best: 2.1667 (+0.0000, +0.0%)
+   best after N gens: 1:2.1667  5:2.1667  10:2.1667  13:2.1667
+   baseline rows: 1 (must be 1) | evaluated: 13 | no attested result (crash/timeout, not an integrity event): 0 | sandbox status: {'ok': 13} | scored-invalid packings: 3
+   rejections: none
+   ledger chain: OK
+== runs/week3.single_winner.seed1000.db
+   arm: single_winner_k1 | task: circle_packing | seed_base: 1000
+   generations: 10 | Sigma replies logged: 10 (1.00 per generation)
+   P_0 baseline: 2.1667 | best: 2.1667 (+0.0000, +0.0%)
+   best after N gens: 1:2.1667  5:2.1667  10:2.1667
+   baseline rows: 1 (must be 1) | evaluated: 10 | no attested result (crash/timeout, not an integrity event): 0 | sandbox status: {'ok': 10} | scored-invalid packings: 0
+   rejections: none
+   ledger chain: OK
+== runs/week3.single_winner.seed2000.db
+   arm: single_winner_k1 | task: circle_packing | seed_base: 2000
+   generations: 10 | Sigma replies logged: 10 (1.00 per generation)
+   P_0 baseline: 2.1667 | best: 2.1667 (+0.0000, +0.0%)
+   best after N gens: 1:2.1667  5:2.1667  10:2.1667
+   baseline rows: 1 (must be 1) | evaluated: 10 | no attested result (crash/timeout, not an integrity event): 0 | sandbox status: {'ok': 10} | scored-invalid packings: 0
+   rejections: none
+   ledger chain: OK
+
+== matched-generation comparison @ 10 generations (the fewest any arm has completed)
+   seed           elite_band_k3    single_winner_k1
+   0                     2.1667              2.1667
+   1000                  2.2292              2.1667
+   2000                  2.1667              2.1667
+   (individual seeds only -- no mean/sd/p-value; see paper guide §5)
+
+== run metadata (week3.runmeta.json): model=openai/gpt-oss-120b invocations=4 distinct git commits=4 (1513efde, 8205b8e2, 9c149ea0, e52da23d) dirty invocations=0
+   image: python@sha256:2f17fc044b579bab302c2e8054d3a686e2cb9a83de48e70534b94cd8ebbe06a9 | prompt version(s): v2 | distinct prompt hashes: 1
