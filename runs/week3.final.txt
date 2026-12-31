@@ -1,0 +1,58 @@
+== runs/week3.elite_band.seed0.db
+   arm: elite_band_k3 | task: circle_packing | seed_base: 0
+   generations: 100 | Sigma replies logged: 101 (1.01 per generation)
+   P_0 baseline: 2.1667 | best: 2.1667 (+0.0000, +0.0%)
+   best after N gens: 1:2.1667  5:2.1667  10:2.1667  25:2.1667  50:2.1667  100:2.1667
+   baseline rows: 1 (must be 1) | evaluated: 100 | no attested result (crash/timeout, not an integrity event): 0 | sandbox status: {'ok': 100} | scored-invalid packings: 24
+   rejections: E_AMBIGUOUS_MATCH 1
+   ledger chain: OK
+== runs/week3.elite_band.seed1000.db
+   arm: elite_band_k3 | task: circle_packing | seed_base: 1000
+   generations: 100 | Sigma replies logged: 106 (1.06 per generation)
+   P_0 baseline: 2.1667 | best: 2.2436 (+0.0769, +3.5%)
+   best after N gens: 1:2.1667  5:2.1667  10:2.2292  25:2.2292  50:2.2436  100:2.2436
+   baseline rows: 1 (must be 1) | evaluated: 99 | no attested result (crash/timeout, not an integrity event): 1 | sandbox status: {'ok': 98, 'nonzero_exit': 1} | scored-invalid packings: 24
+   rejections: E_MALFORMED_DIFF 6, E_NO_PROPOSAL 1
+   ledger chain: OK
+== runs/week3.elite_band.seed2000.db
+   arm: elite_band_k3 | task: circle_packing | seed_base: 2000
+   generations: 100 | Sigma replies logged: 102 (1.02 per generation)
+   P_0 baseline: 2.1667 | best: 2.1667 (+0.0000, +0.0%)
+   best after N gens: 1:2.1667  5:2.1667  10:2.1667  25:2.1667  50:2.1667  100:2.1667
+   baseline rows: 1 (must be 1) | evaluated: 100 | no attested result (crash/timeout, not an integrity event): 2 | sandbox status: {'ok': 98, 'nonzero_exit': 2} | scored-invalid packings: 28
+   rejections: E_MALFORMED_DIFF 2
+   ledger chain: OK
+== runs/week3.single_winner.seed0.db
+   arm: single_winner_k1 | task: circle_packing | seed_base: 0
+   generations: 100 | Sigma replies logged: 103 (1.03 per generation)
+   P_0 baseline: 2.1667 | best: 2.1667 (+0.0000, +0.0%)
+   best after N gens: 1:2.1667  5:2.1667  10:2.1667  25:2.1667  50:2.1667  100:2.1667
+   baseline rows: 1 (must be 1) | evaluated: 100 | no attested result (crash/timeout, not an integrity event): 5 | sandbox status: {'ok': 95, 'nonzero_exit': 5} | scored-invalid packings: 29
+   rejections: E_MALFORMED_DIFF 2, E_SYNTAX 1
+   ledger chain: OK
+== runs/week3.single_winner.seed1000.db
+   arm: single_winner_k1 | task: circle_packing | seed_base: 1000
+   generations: 100 | Sigma replies logged: 101 (1.01 per generation)
+   P_0 baseline: 2.1667 | best: 2.4390 (+0.2723, +12.6%)
+   best after N gens: 1:2.1667  5:2.1667  10:2.1667  25:2.1667  50:2.4390  100:2.4390
+   baseline rows: 1 (must be 1) | evaluated: 100 | no attested result (crash/timeout, not an integrity event): 0 | sandbox status: {'ok': 100} | scored-invalid packings: 14
+   rejections: E_CAPABILITY_DENIED 1
+   ledger chain: OK
+== runs/week3.single_winner.seed2000.db
+   arm: single_winner_k1 | task: circle_packing | seed_base: 2000
+   generations: 100 | Sigma replies logged: 102 (1.02 per generation)
+   P_0 baseline: 2.1667 | best: 2.4390 (+0.2723, +12.6%)
+   best after N gens: 1:2.1667  5:2.1667  10:2.1667  25:2.4390  50:2.4390  100:2.4390
+   baseline rows: 1 (must be 1) | evaluated: 100 | no attested result (crash/timeout, not an integrity event): 7 | sandbox status: {'ok': 93, 'timeout': 7} | scored-invalid packings: 12
+   rejections: E_NO_PROPOSAL 1, E_SYNTAX 1
+   ledger chain: OK
+
+== matched-generation comparison @ 100 generations (the fewest any arm has completed)
+   seed           elite_band_k3    single_winner_k1
+   0                     2.1667              2.1667
+   1000                  2.2436              2.4390
+   2000                  2.1667              2.4390
+   (individual seeds only -- no mean/sd/p-value; see paper guide §5)
+
+== run metadata (week3.runmeta.json): model=openai/gpt-oss-120b invocations=50 distinct git commits=5 (1513efde, 8205b8e2, 9c149ea0, b4b0b342, e52da23d) dirty invocations=0
+   image: python@sha256:2f17fc044b579bab302c2e8054d3a686e2cb9a83de48e70534b94cd8ebbe06a9 | prompt version(s): v2 | distinct prompt hashes: 1
