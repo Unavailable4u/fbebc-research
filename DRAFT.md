@@ -374,7 +374,7 @@ result for I5, not a completed one.
   A 20-generation-per-arm v2 pilot on a separate seed produced no improvement
   over `P_0` but did produce valid non-grid layouts (all scoring below the
   grid); the reported runs use v2 unchanged.
-- All Σ calls ran under a single account's free-tier quota (one API key), spread over the days needed to stay under its daily token limit; the run's calendar span is a consequence of that limit, not of any design choice.
+- Σ access: [TODO: state how quota was obtained, including on 2026-12-31, when 357 calls and 849,681 tokens were logged in one UTC day against a planned cap of 190,000. See deviation D4.]
 - Σ is **not seeded**: temperature 0.7, provider-side non-determinism is
   uncontrolled. `seed_base` fixes only the parent-sampling RNG and the
   evaluation seed, so paired arms share a seed label, not a trajectory.
@@ -382,33 +382,60 @@ result for I5, not a completed one.
 - Compute environment: Docker on a personal machine (WSL2 Ubuntu, native
   Docker Engine — see §3.5), explicitly not gVisor or bare metal,
   explicitly no timing measurement of any kind.
-- Total cost: $0 (free-tier LLM access, personal compute) — worth stating
-  plainly as a fact about the accessibility of this kind of governance
-  research, not something to downplay.
+- Total cost: [TODO: state the actual amount paid, if any.]
 
-## 6. Results — [TODO, entirely pending the real run]
+## 6. Results
 
-Do not draft this section with placeholder numbers. Once the run in
-`WEEK3_SETUP.md` finishes, produce, in order:
-1. Fitness-over-generations curve, all 3 seeds, small multiples or
-   overlaid with the individual seed values visible (not just a mean —
-   see the paper guide's §5 on statistical honesty).
-2. Rejection taxonomy breakdown. **Expect this to be nearly empty** (day 1
-   of the real run: 3 of 66 Σ calls rejected, all `E_MALFORMED_DIFF`; in
-   54 pilot generations before it, no admission gate ever fired
-   (Σ, cooperatively prompted, follows the diff format and stays inside the
-   block)). Report that plainly — it is a fact about a cooperative proposer,
-   not evidence the gates work; the barrier evidence is the ADV suite (§4).
-   Report `E_NO_PROPOSAL` and crashed/timed-out candidates separately.
-   (Counts per `AdmissionError` code —
-   already logged in the ledger for every rejected candidate, so this is
-   a query against real data, not a new measurement).
-3. Elite-band vs. single-winner ablation (Week 4) — report individual
-   seed results, frame as suggestive rather than conclusive given N=3,
-   per the paper guide's explicit statistical-honesty guidance.
-4. Barrier-integrity table: the 13 (+1 bonus) ADV cases, pass/fail, one
-   row each — this table can actually be drafted now from §4 above and
-   `tests/adv/COVERAGE.md`; the B08 row is now live-verified too (Day 16).
+![Running-best fitness per arm](figures/week3_running_best.png)
+
+*Figure 1. Best attested sum of radii after each generation, one panel per seed.
+The dotted line marks G_common = 10 under the original stopping rule. Where the
+two lines coincide, the dashed line lies on the solid one.*
+
+The run has two analysis points (deviation D3). Under the pre-registered rule it
+would have stopped on 2026-10-02 with G_common = 10. It was resumed after that
+date, with interim results already seen, and completed N = 100 in every arm.
+
+| Seed | Elite band, G=10 | Single winner, G=10 | Elite band, G=100 | Single winner, G=100 |
+|---|---|---|---|---|
+| 0 | 2.1667 | 2.1667 | 2.1667 | 2.1667 |
+| 1000 | 2.2292 | 2.1667 | 2.2436 | 2.4390 |
+| 2000 | 2.1667 | 2.1667 | 2.1667 | 2.4390 |
+
+**H1 (improvement over P_0 = 2.1667).** At N = 100 it holds in 3 of 6 arms
+(elite band seed 1000; single winner seeds 1000 and 2000) and fails in the
+other 3.
+
+**H2 (elite band >= single winner in most seeds).** At G = 10 elite band was at
+least as high in 3 of 3 seeds, two of them ties. At N = 100 it was at least as
+high in 1 of 3 seeds, and that one is a tie. We do not find support for a benefit
+from the elite band at N = 100. Three seeds do not support the opposite claim
+either.
+
+**What was found.** Both arms that reached 2.4390 scored 26/(2 + 5*sqrt(3)) =
+2.438966, the value for 26 equal circles in a six-row hexagonal lattice. They
+first reached it at generation indices 38 and 16 with textually different programs.
+This is a textbook construction, well below the 2.635863 reported for
+AlphaEvolve (Novikov et al., 2025) [TODO: verify against the primary source].
+In all three elite-band arms the final three band members had equal fitness, so
+the parents differed in code but not in score.
+
+| Arm | Gate rejections | No usable proposal | Crash / timeout | Invalid packings |
+|---|---|---|---|---|
+| elite band, 0 | 1 ambiguous match | 0 | 0 | 24 |
+| elite band, 1000 | 6 malformed diff | 1 | 1 crash | 24 |
+| elite band, 2000 | 2 malformed diff | 0 | 2 crash | 28 |
+| single winner, 0 | 2 malformed diff, 1 syntax | 0 | 5 crash | 29 |
+| single winner, 1000 | 1 capability denied | 0 | 0 | 14 |
+| single winner, 2000 | 1 syntax | 1 | 7 timeout | 12 |
+
+All six ledger hash chains verify. Most rejections are format failures from a
+cooperative proposer. They are not evidence that the gates withstand an
+adversary; that evidence is the ADV suite (§4).
+
+**Effort.** The six reported arms used 615 logged model replies and 1,353,738
+tokens (about 2,201 per call), from 2026-09-24 to 2026-12-31. Pilot calls are
+excluded.
 
 ## 7. Limitations
 
